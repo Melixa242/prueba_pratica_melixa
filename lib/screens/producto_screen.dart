@@ -16,7 +16,9 @@ class _ProductoScreenState extends State<ProductoScreen> {
 	void initState() {
 		super.initState();
 		WidgetsBinding.instance.addPostFrameCallback((_) {
-			context.read<AuthProvider>().cargarProductos();
+			context.read<AuthProvider>().cargarProductos().catchError((Object error, StackTrace stackTrace) {
+				debugPrint('Error al cargar productos en initState: $error');
+			});
 		});
 	}
 
