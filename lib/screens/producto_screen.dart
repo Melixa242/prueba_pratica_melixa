@@ -23,11 +23,11 @@ class _ProductoScreenState extends State<ProductoScreen> {
 	}
 
 	Future<void> _abrirFormulario({Producto? producto}) async {
-		final TextEditingController nombreCtrl =
+		final TextEditingController nombreAt =
 				TextEditingController(text: producto?.nombre ?? '');
-		final TextEditingController precioCtrl =
+		final TextEditingController precioAt =
 				TextEditingController(text: producto?.precio ?? '');
-		final TextEditingController imagenCtrl =
+		final TextEditingController imagenAt =
 				TextEditingController(text: producto?.imagen ?? '');
 
 		await showDialog<void>(
@@ -40,18 +40,18 @@ class _ProductoScreenState extends State<ProductoScreen> {
 							mainAxisSize: MainAxisSize.min,
 							children: <Widget>[
 								TextField(
-									controller: nombreCtrl,
+									controller: nombreAt,
 									decoration: const InputDecoration(labelText: 'Nombre'),
 								),
 								const SizedBox(height: 12),
 								TextField(
-									controller: precioCtrl,
+									controller: precioAt,
 									keyboardType: TextInputType.number,
 									decoration: const InputDecoration(labelText: 'Precio'),
 								),
 								const SizedBox(height: 12),
 								TextField(
-									controller: imagenCtrl,
+									controller: imagenAt,
 									decoration:
 											const InputDecoration(labelText: 'URL de imagen'),
 								),
@@ -65,9 +65,9 @@ class _ProductoScreenState extends State<ProductoScreen> {
 						),
 						ElevatedButton(
 							onPressed: () async {
-								final String nombre = nombreCtrl.text.trim();
-								final String precio = precioCtrl.text.trim();
-								final String imagen = imagenCtrl.text.trim();
+								final String nombre = nombreAt.text.trim();
+								final String precio = precioAt.text.trim();
+								final String imagen = imagenAt.text.trim();
 
 								if (nombre.isEmpty || precio.isEmpty || imagen.isEmpty) {
 									ScaffoldMessenger.of(context).showSnackBar(
@@ -143,7 +143,7 @@ class _ProductoScreenState extends State<ProductoScreen> {
 	Widget build(BuildContext context) {
 		return Scaffold(
 			appBar: AppBar(
-				title: const Text('CRUD de Productos'),
+				title: const Text('Crud de Productos'),
 			),
 			body: Consumer<AuthProvider>(
 				builder: (BuildContext context, AuthProvider provider, Widget? child) {

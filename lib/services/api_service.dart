@@ -99,4 +99,20 @@ class ApiService {
       body: jsonEncode(data),
     );
   }
+
+  Future<Producto> mostrarProducto(int id) async {
+    final http.Response response = await http.get(
+      Uri.parse('$baseUrl/$id'),
+      headers: _defaultHeaders,
+    );
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      final Map<String, dynamic> data =
+          jsonDecode(response.body) as Map<String, dynamic>;
+      return Producto.fromJson(data);
+    }
+
+    throw Exception('No se pudo cargar el producto');
+  }
+
 }

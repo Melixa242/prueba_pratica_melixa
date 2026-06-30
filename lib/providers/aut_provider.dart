@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../models/producto.dart';
@@ -77,6 +78,18 @@ class AuthProvider with ChangeNotifier {
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();
+  }
+  Future<Object> mostrarProducto( int id) async {
+    _error = null;
+    try {
+      final Producto producto = await _apiService.mostrarProducto(id);
+      return producto;
+    } catch (e) {
+      _error = 'Error al mostrar producto: $e';
+      notifyListeners();
+      return [];
+    }
+
   }
 
 
